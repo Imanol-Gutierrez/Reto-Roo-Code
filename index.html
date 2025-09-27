@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Citas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Gestión de Citas</h1>
+            <p>Agenda tu cita de forma rápida y sencilla</p>
+        </header>
+
+        <main>
+            <section class="appointment-form">
+                <h2>Reservar Nueva Cita</h2>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="client_name">Nombre del Cliente *</label>
+                        <input type="text" id="client_name" name="client_name" required>
+                        <span class="error-message" id="client_name_error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Fecha de la Cita *</label>
+                        <input type="date" id="date" name="date" required>
+                        <span class="error-message" id="date_error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Hora de la Cita *</label>
+                        <input type="time" id="time" name="time" required>
+                        <span class="error-message" id="time_error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service_type">Tipo de Servicio *</label>
+                        <select id="service_type" name="service_type" required>
+                            <option value="">Selecciona un servicio</option>
+                            <option value="Consulta">Consulta</option>
+                            <option value="Revisión">Revisión</option>
+                            <option value="Seguimiento">Seguimiento</option>
+                            <option value="Primera Visita">Primera Visita</option>
+                            <option value="Control Rutinario">Control Rutinario</option>
+                        </select>
+                        <span class="error-message" id="service_type_error"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn">Reservar Cita</button>
+                        <button type="button" id="checkAvailabilityBtn">Verificar Disponibilidad</button>
+                    </div>
+                </form>
+
+                <div id="messageContainer" class="message-container"></div>
+            </section>
+
+            <section class="appointments-list">
+                <h2>Citas Agendadas</h2>
+                <div id="appointmentsTableContainer">
+                    <table id="appointmentsTable">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Servicio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                            <!-- Las citas se cargarán aquí dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
